@@ -154,10 +154,9 @@ gm_from.gmail_message <- function(x, ...) {
 }
 
 #' @export
-gm_from.gmail_draft <- gm_from.gmail_message
-
-#' @export
-gm_from <- function(x, ...) UseMethod("gm_from")
+gm_from.gmail_draft <- function(x, ...) {
+  gm_from.gmail_message(x$message, ...)
+}
 
 #' @rdname accessors
 #' @export
@@ -170,7 +169,7 @@ gm_cc.gmail_message <- function(x, ...) {
 
 #' @export
 gm_cc.gmail_draft <- function(x, ...) {
-  gm_from.gmail_message(x$message, ...)
+  gm_cc.gmail_message(x$message, ...)
 }
 
 #' @rdname accessors
@@ -184,7 +183,7 @@ gm_bcc.gmail_message <- function(x, ...) {
 
 #' @export
 gm_bcc.gmail_draft <- function(x, ...) {
-  gm_from.gmail_message(x$message, ...)
+  gm_bcc.gmail_message(x$message, ...)
 }
 
 #' @rdname accessors
